@@ -1,0 +1,12 @@
+$gitignore = @'
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/*.log
+data/output/
+dwd.log
+dws.log
+ads.log
+run.log
+'@
+Set-Content -Path ".gitignore" -Value $gitignore -Encoding UTF8

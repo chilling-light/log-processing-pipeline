@@ -1,0 +1,22 @@
+﻿{
+  "source_name": "IoTDB_log_135MB",
+  "ods": {
+    "hdfs_input": "/data/logs/ods/raw/dt=2024-01-12",
+    "hive_database": "log_dw",
+    "hive_table": "ods_log_raw"
+  },
+  "dwd": {
+    "log_regex": "^-\\s+(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3})\\s+\\[(.*?)\\]\\s+([A-Z]+)\\s+(.*?)\\s+-\\s+(.*)$",
+    "output_hive_table": "log_dw.dwd_log_detail",
+    "output_hdfs": "/data/logs/dwd/log_detail"
+  },
+  "dws": {
+    "group_by": ["log_hour", "thread", "log_level"],
+    "output_hive_table": "log_dw.dws_log_summary",
+    "output_hdfs": "/data/logs/dws/log_summary"
+  },
+  "ads": {
+    "output_hdfs": "/data/logs/ads/ml_features",
+    "feature_cols": ["level_idx", "thread_idx", "is_error", "duration_ms", "msg_length", "has_meta_sync"]
+  }
+}
