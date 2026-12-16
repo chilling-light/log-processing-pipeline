@@ -1,3 +1,4 @@
+# 简单版数仓分层示例
 ## 数据来源
 本项目使用公开的 IoTDB 系统运行日志（E-Log / IoTBench 中的 `label3.log`，约 135MB，31 万条）。原始文件不放进仓库，只在这里给出引用：
 - 项目地址：https://github.com/AIOps-LogDB/E-Log-Dataset
